@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory images et sons</title>
+<meta name="theme-color" content="#12382f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Memory">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="classique">
+<div id="toile" class="toile" aria-hidden="true"></div>
+<div id="decor" aria-hidden="true"></div>
+<main id="menu">
+  <h1 class="titre" aria-label="Memory"><span>M</span><span>e</span><span>m</span><span>o</span><span>r</span><span>y</span></h1>
+  <form id="options">
+    <fieldset><legend class="lis">Jouer avec</legend><div class="choix">
+      <label><input type="radio" name="mode" value="images" checked><span class="bt">Images</span></label>
+      <label><input type="radio" name="mode" value="sons"><span class="bt">Sons</span></label>
+      <label><input type="radio" name="mode" value="mixte"><span class="bt">Image + son</span></label>
+    </div><p id="aide"><span class="lis"></span></p></fieldset>
+    <fieldset><legend class="lis">Thème</legend><div class="choix themes" id="themes"></div>
+      <button type="button" class="bt large" id="gerer">Ajouter mes photos et voix</button>
+      <button type="button" class="bt large" id="voirBiblio">Voir la bibliothèque</button></fieldset>
+    <fieldset><legend class="lis">Grille</legend><div class="choix" id="tailles">
+      <label><input type="radio" name="taille" value="4" checked><span class="bt">4×4</span></label>
+      <label><input type="radio" name="taille" value="5"><span class="bt">5×5</span></label>
+      <label><input type="radio" name="taille" value="6"><span class="bt">6×6</span></label>
+      <label><input type="radio" name="taille" value="7"><span class="bt">7×7</span></label>
+      <label><input type="radio" name="taille" value="8"><span class="bt">8×8</span></label>
+    </div></fieldset>
+    <fieldset><legend class="lis">Joueurs</legend><div class="choix">
+      <label><input type="radio" name="joueurs" value="1" checked><span class="bt">1</span></label>
+      <label><input type="radio" name="joueurs" value="2"><span class="bt">2</span></label>
+    </div></fieldset>
+    <button type="button" class="bt large" id="voirReglages"><span data-ic="etoile" style="display:flex"></span>Réglages : style, bonus, volume</button>
+    <p id="resume"><span class="lis"></span></p>
+    <button class="bt fort">Jouer</button>
+    <p id="record"></p>
+    <p class="note" id="lienCredits"><a class="lis" href="credits.html">Crédits des photos et des sons</a></p>
+  </form>
+</main>
+<main id="reglages" hidden>
+  <button class="bt" id="retourReglages">Menu</button>
+  <h2><span class="lis">Style</span></h2>
+  <div class="choix" id="styles"></div>
+  <h2><span class="lis">Règles bonus</span></h2>
+  <div id="regles"></div>
+  <h2><span class="lis">Volume</span></h2>
+  <label class="vol"><span data-ic="son" style="display:flex"></span><input type="range" min="0" max="100" aria-label="Volume"></label>
+</main>
+<main id="mescartes" hidden>
+  <button class="bt" id="retourCartes">Menu</button>
+  <h2><span class="lis">Photo et voix</span></h2>
+  <form id="fiche">
+    <img id="apercu" alt="Aperçu de la photo" hidden>
+    <div class="rang"><label class="fichier"><span class="bt" id="libPhoto">Choisir une photo</span><input type="file" id="photo" accept="image/*"></label></div>
+    <label>Nom<input id="nomCarte" maxlength="30" autocomplete="off" placeholder="Mamie, le chat…"></label>
+    <div class="rang">
+      <button type="button" class="bt" id="voix">Enregistrer ma voix</button>
+      <label class="fichier"><span class="bt">Choisir un son</span><input type="file" id="sonFichier" accept="audio/*"></label>
+      <button type="button" class="bt" id="ecouter">Écouter</button>
+      <button type="button" class="bt" id="retirer">Retirer le son</button>
+    </div>
+    <p id="message" role="status"></p>
+    <button id="garder" class="bt fort">Ajouter la carte</button>
+    <button type="button" class="bt" id="annuler">Annuler</button>
+  </form>
+  <h2><span class="lis" id="titreListe"></span></h2>
+  <ul id="liste"></ul>
+  <div class="rang"><button class="bt" id="exporter">Sauvegarder dans un fichier</button>
+    <label class="fichier"><span class="bt">Importer une sauvegarde</span><input type="file" id="importer" accept=".json,application/json"></label></div>
+  <p class="note lis">Tes photos et tes voix restent sur cet appareil. La sauvegarde sert à les copier sur un autre.</p>
+</main>
+<main id="biblio" hidden>
+  <div class="barre"><button class="bt" id="retourBiblio">Menu</button><select id="themeBiblio" aria-label="Thème"></select></div>
+  <h2><span class="lis" id="titreBiblio"></span></h2>
+  <p class="note"><span class="lis">Touche une carte pour écouter son bruit.</span></p>
+  <div id="planche"></div>
+</main>
+<main id="jeu" hidden>
+  <header><button class="bt petit" id="retour" aria-label="Menu" data-ic="menu"></button><p id="etat" class="etat" aria-live="polite"></p><button class="bt petit" id="rejouer" aria-label="Recommencer" data-ic="tours"></button></header>
+  <div id="zone"><div id="grille" class="grille"></div></div>
+  <div class="bas"><button class="bt" id="joker"><span data-ic="joker" style="display:flex"></span>Joker</button><label class="vol"><span data-ic="son" style="display:flex"></span><input type="range" min="0" max="100" aria-label="Volume"></label></div>
+</main>
+<dialog id="fin"><h2 id="finTitre"></h2><p id="finTexte"></p>
+  <button id="encore" class="bt fort">Rejouer</button><button class="bt" id="finMenu">Menu</button></dialog>
+<script src="themes.js"></script>
+<script src="styles.js"></script>
+<script src="decor.js"></script>
+<script src="sons.js"></script>
+<script src="reglages.js"></script>
+<script src="perso.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>
